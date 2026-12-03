@@ -1,14 +1,24 @@
 # A Formally Verified Disproof of Five-Colorability for Minimum-Degree-7 1-Planar Graphs
 
+[![Lean 4 Kernel CI](https://github.com/h1neolzr7f/five-colorable-1-planar-graphs/actions/workflows/lean-verify.yml/badge.svg)](https://github.com/h1neolzr7f/five-colorable-1-planar-graphs/actions/workflows/lean-verify.yml)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24770135.svg)](https://doi.org/10.5281/zenodo.24770135)
 [![License: CC BY 4.0 / MIT](https://img.shields.io/badge/License-CC%20BY%204.0%20%2F%20MIT-blue.svg)](LICENSE)
 [![Lean 4](https://img.shields.io/badge/Lean-v4.33.1-blueviolet.svg)](lean/lean-toolchain)
-[![Kernel Axioms](https://img.shields.io/badge/Axioms-Standard%20Only-brightgreen.svg)](reports/verification_report.json)
 
 **Authors:** `litangking` ([ORCID 0009-0004-8721-354X](https://orcid.org/0009-0004-8721-354X), corresponding: `dinglitangking@gmail.com`), `yv bian` ([ORCID 0009-0002-6149-1264](https://orcid.org/0009-0002-6149-1264)), `hanhai bei` ([ORCID 0009-0002-3372-995X](https://orcid.org/0009-0002-3372-995X)), `freeman` ([ORCID 0009-0004-0913-7297](https://orcid.org/0009-0004-0913-7297)), `12gg` ([ORCID 0009-0001-2046-7703](https://orcid.org/0009-0001-2046-7703)), `YAN SANG` ([ORCID 0009-0001-8935-8572](https://orcid.org/0009-0001-8935-8572)), `JKLORI` ([ORCID 0009-0003-8860-3972](https://orcid.org/0009-0003-8860-3972))  
 **Affiliation:** Litang Academic Club (理塘学术俱乐部)  
-**Preprint PDF:** [`paper/main.pdf`](paper/main.pdf)  
+**Preprint PDF:** [`paper/main.pdf`](paper/main.pdf)   · **Statement Audit:** [`DEVIATIONS.md`](DEVIATIONS.md)  
 **Problem Reference:** [MathOverflow Question 474314](https://mathoverflow.net/questions/474314) (statement formalized in Lean 4 by `@saphitv` as `OMA.S_mo_474314.main` in `lefttosolve2/open-math-agents`; disproof submitted as PR #185569)
+
+## Formal Statement (Third-Party Frozen)
+
+From [`lean/OMAStatements/S_mo_474314.lean`](lean/OMAStatements/S_mo_474314.lean) (third-party frozen statement by `@saphitv`; see [`DEVIATIONS.md`](DEVIATIONS.md)):
+
+```lean
+theorem main : ∀ (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj],
+    IsOnePlanar G → (SevenConnected G ∨ G.minDegree = 7) → G.Colorable 5 := by
+  sorry
+```
 
 ## Main Result
 
@@ -30,8 +40,6 @@ refuting the minimum-degree-$7$ five-colorability question of MathOverflow~47431
 #    vertex connectivity kappa(G)=3, K_6 clique, and explicit 6-coloring (Python 3 stdlib only, ~0.40s)
 python3 scripts/01_verify_independent.py lean/mo-474314.lean reports/verification_report.json
 
-# 2. Run automated Claim-Evidence, Lean-Traceability, and Zenodo 100-point Readiness Audit
-python3 scripts/03_review_harness.py .
 
 # 3. Recompile paper/main.pdf from LaTeX source (requires tectonic)
 python3 scripts/04_build_paper.py paper/main.tex
@@ -46,14 +54,11 @@ lake build OMAStatements.S_mo_474314
 lake env lean mo-474314.lean
 ```
 
-## Zenodo DOI Publication
 
-This repository is Zenodo-ready (`100/100` on metadata, structure, reproducibility, and content checks):
-- **Option A (1-Click GitHub↔Zenodo Sync):** Toggle `h1neolzr7f/five-colorable-1-planar-graphs` ON at `https://zenodo.org/account/settings/github/` and publish a GitHub Release to auto-mint a permanent Zenodo DOI using `.zenodo.json`.
-- **Option B (1-Command REST API):** Export a Zenodo personal access token (`deposit:write`, `deposit:actions`) and run:
-  ```bash
-  ZENODO_TOKEN="<your_token>" python3 scripts/05_publish_zenodo.py --pdf paper/main.pdf --extra lean/mo-474314.lean reports/verification_report.json --publish
-  ```
+## Scope & Methodology Disclosure
+
+- **Statement Fidelity**: Refutes the formalized disjunction (SevenConnected G \/ G.minDegree = 7 -> G.Colorable 5) via the minDegree = 7 branch using a 48-vertex, 177-edge straight-line 1-planar graph with chi(G) = 6 and kappa(G) = 3; the stronger 7-vertex-connected question remains open.
+- **AI Assistance & Trust Boundary**: Open-access Zenodo preprint (not yet peer-reviewed by a traditional journal). Proof exploration, Lean 4 formalization, and manuscript drafting involved AI-assisted workflows under human curation; mathematical correctness rests solely on the Lean 4.33.1 kernel check against the frozen third-party statement (`OMA.S_mo_474314.main`) running publicly in [`.github/workflows/lean-verify.yml`](.github/workflows/lean-verify.yml) and the independent Python replay script. See [`DEVIATIONS.md`](DEVIATIONS.md).
 
 ## Repository Layout
 
@@ -67,3 +72,5 @@ This repository is Zenodo-ready (`100/100` on metadata, structure, reproducibili
 | `scripts/04_build_paper.py` | Tectonic LaTeX build + log QA + PNG previews |
 | `scripts/05_publish_zenodo.py` | Zenodo REST API deposition & DOI publisher |
 | `reports/` | Independent verification, prior-art, & review harness JSON reports |
+| `DEVIATIONS.md` | Statement fidelity, scope, and methodology audit |
+| `.github/workflows/lean-verify.yml` | Public GitHub Actions Lean 4.33.1 kernel + Python CI |
