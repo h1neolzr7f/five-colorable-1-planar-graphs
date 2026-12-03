@@ -41,7 +41,7 @@ refuting the minimum-degree-$7$ five-colorability question of MathOverflow~47431
 python3 scripts/01_verify_independent.py lean/mo-474314.lean reports/verification_report.json
 
 
-# 3. Recompile paper/main.pdf from LaTeX source (requires tectonic)
+# 2. Recompile paper/main.pdf from LaTeX source (requires tectonic)
 python3 scripts/04_build_paper.py paper/main.tex
 ```
 
